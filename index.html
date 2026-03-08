@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김민수 | 소프트웨어 개발자</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a192f;
+      --light-navy: #112240;
+      --lightest-navy: #233554;
+      --navy-shadow: rgba(2, 12, 27, 0.7);
+      --slate: #8892b0;
+      --light-slate: #ccd6f6;
+      --white: #e6f1ff;
+      --green: #64ffda;
+      --green-tint: rgba(100, 255, 218, 0.1);
+      --font-sans: 'Noto Sans KR', -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--navy);
+      color: var(--slate);
+      line-height: 1.6;
+      min-height: 100vh;
+      font-size: 18px;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: var(--green);
+    }
+
+    /* ========== 좌측 사이드바 (Brittany Chiang 스타일) ========== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 20px;
+      background: transparent;
+    }
+
+    .sidebar::after {
+      content: '';
+      display: block;
+      width: 1px;
+      flex: 1;
+      min-height: 100px;
+      margin-top: 20px;
+      background: var(--slate);
+      opacity: 0.2;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .sidebar nav a {
+      color: var(--slate);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      padding: 10px 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .sidebar nav a:hover {
+      color: var(--green);
+      transform: rotate(180deg) translateY(-3px);
+    }
+
+    .sidebar nav a.active {
+      color: var(--green);
+    }
+
+    /* 우측 고정 이메일 (선택) */
+    .email-side {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: 40px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 20px;
+    }
+
+    .email-side a {
+      color: var(--slate);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      padding: 10px 0;
+      transition: color 0.2s;
+    }
+
+    .email-side a:hover {
+      color: var(--green);
+    }
+
+    .email-side::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 90px;
+      margin-bottom: 20px;
+      background: var(--slate);
+      opacity: 0.2;
+    }
+
+    /* ========== 메인 콘텐츠 ========== */
+    .main-wrap {
+      margin-left: 40px;
+      margin-right: 40px;
+      max-width: 1000px;
+      min-height: 100vh;
+      padding: 120px 40px 120px;
+    }
+
+    /* 히어로 */
+    .hero {
+      margin-bottom: 100px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero .profile-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .hero .profile-wrap::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: -12px;
+      bottom: -12px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    .hero .profile-img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--green-tint);
+      background: var(--light-navy);
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 10px 30px var(--navy-shadow);
+    }
+
+    .hero .hi {
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 600;
+      color: var(--light-slate);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero .big-heading {
+      font-size: clamp(36px, 6vw, 56px);
+      color: var(--slate);
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    .hero .intro {
+      max-width: 540px;
+      color: var(--slate);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* 섹션 공통 */
+    section {
+      margin-bottom: 100px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-num {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .section-num span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-num::after {
+      content: '';
+      display: block;
+      width: 40px;
+      min-width: 40px;
+      height: 1px;
+      background: var(--lightest-navy);
+    }
+
+    .section-num h2 {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--light-slate);
+    }
+
+    .section-content {
+      padding-left: 0;
+    }
+
+    .section-content p {
+      margin-bottom: 16px;
+      color: var(--slate);
+    }
+
+    .section-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 리스트 */
+    .section-content ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section-content ul li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      color: var(--slate);
+    }
+
+    .section-content ul li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    /* 인용 (생활신조) */
+    .quote-block {
+      color: var(--light-slate);
+      font-size: 22px;
+      font-style: italic;
+      margin: 24px 0;
+      padding: 0;
+      border-left: 3px solid var(--green);
+      padding-left: 20px;
+    }
+
+    /* 경험/카드 리스트 (미니멀) */
+    .item-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .item-list li {
+      position: relative;
+      padding-left: 24px;
+      padding-bottom: 24px;
+      border-left: 2px solid var(--lightest-navy);
+      margin-left: 4px;
+    }
+
+    .item-list li:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .item-list li::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .item-list .item-title {
+      color: var(--light-slate);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .item-list .item-desc {
+      color: var(--slate);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* 장단점 블록 */
+    .strength-grid {
+      display: grid;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .strength-block {
+      background: var(--light-navy);
+      padding: 24px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .strength-block:hover {
+      border-color: var(--green-tint);
+      transform: translateY(-2px);
+    }
+
+    .strength-block h3 {
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .strength-block p,
+    .strength-block ul {
+      color: var(--slate);
+      font-size: 16px;
+    }
+
+    .strength-block ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .strength-block li {
+      margin-bottom: 6px;
+    }
+
+    .strength-block li::before {
+      content: none;
+    }
+
+    /* 푸터 */
+    footer {
+      text-align: center;
+      padding: 24px 0;
+      margin-top: 80px;
+    }
+
+    footer p {
+      font-size: 14px;
+      color: var(--slate);
+      opacity: 0.7;
+    }
+
+    /* 모바일: 사이드바를 상단 가로 네비로 */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(10, 25, 47, 0.9);
+        backdrop-filter: blur(8px);
+      }
+
+      .sidebar::after {
+        display: none;
+      }
+
+      .sidebar nav {
+        flex-direction: row;
+        gap: 24px;
+      }
+
+      .sidebar nav a {
+        writing-mode: horizontal-tb;
+        transform: none;
+      }
+
+      .sidebar nav a:hover {
+        transform: translateY(-2px);
+      }
+
+      .email-side {
+        display: none;
+      }
+
+      .main-wrap {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 100px 24px 80px;
+      }
+
+      .hero {
+        margin-bottom: 80px;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .hero .intro {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero .profile-wrap {
+        order: -1;
+        justify-self: center;
+      }
+
+      .hero .profile-img {
+        width: 160px;
+        height: 160px;
+      }
+
+      .hero .profile-wrap::before {
+        top: 8px;
+        left: 8px;
+        right: -8px;
+        bottom: -8px;
+      }
+
+      section {
+        margin-bottom: 80px;
+      }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- 좌측 사이드바 네비 (Brittany Chiang 스타일) -->
+  <aside class="sidebar">
+    <nav>
+      <a href="#intro">소개</a>
+      <a href="#strength">성격</a>
+      <a href="#philosophy">생활신조</a>
+      <a href="#experience">경험</a>
+      <a href="#vision">포부</a>
+    </nav>
+  </aside>
+
+  <div class="email-side">
+    <a href="mailto:hello@example.com">hello@example.com</a>
+  </div>
+
+  <main class="main-wrap">
+    <header class="hero">
+      <div class="hero-content">
+        <p class="hi">안녕하세요, 저는</p>
+        <h1>김민수입니다.</h1>
+        <p class="big-heading">사용자에게 가치를 주는 서비스를 만들고 싶은 개발자입니다.</p>
+        <p class="intro">
+          소프트웨어 개발자로서 사용자에게 가치 있는 서비스를 제공하고 싶습니다. 컴퓨터공학을 전공했고, 졸업 후 2년간 스타트업에서 웹 개발을 담당했습니다.
+        </p>
+      </div>
+      <div class="profile-wrap">
+        <img src="assets/P.png" alt="김민수 프로필" class="profile-img" width="200" height="200">
+      </div>
+    </header>
+
+    <section id="intro" class="fade-in">
+      <div class="section-num">
+        <span>01.</span>
+        <h2>지원 동기 및 포부</h2>
+      </div>
+      <div class="section-content">
+        <p>
+          저는 대학에서 컴퓨터공학을 전공하며 프로그래밍의 기초를 다졌고, 졸업 후 2년간 스타트업에서 웹 개발 업무를 담당했습니다. 빠르게 변화하는 IT 업계에서 새로운 기술을 학습하고 적용하는 것에 큰 흥미를 느끼며, 특히 사용자 경험을 개선하는 기술적 솔루션을 찾는 것을 좋아합니다.
+        </p>
+        <p>
+          귀사는 혁신적인 기술력과 우수한 개발 문화로 업계에서 인정받고 있으며, 이러한 환경에서 저의 기술적 역량을 더욱 발전시키고 의미 있는 프로젝트에 기여하고 싶습니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="strength" class="fade-in">
+      <div class="section-num">
+        <span>02.</span>
+        <h2>성격의 장단점</h2>
+      </div>
+      <div class="strength-grid">
+        <div class="strength-block">
+          <h3>장점</h3>
+          <ul>
+            <li><strong>꾸준한 학습 의지</strong> — 새로운 기술 트렌드에 관심이 많아 온라인 강의 수강과 사이드 프로젝트를 진행합니다.</li>
+            <li><strong>협업과 소통</strong> — 개발자, 디자이너, 기획자와 원활히 소통하며 공동 목표 달성을 중요시합니다.</li>
+            <li><strong>문제 해결 지향</strong> — 복잡한 버그나 이슈에 포기하지 않고 다양한 접근으로 해결책을 찾습니다.</li>
+          </ul>
+        </div>
+        <div class="strength-block">
+          <h3>단점 & 개선</h3>
+          <p>
+            완벽주의 성향으로 코드 완성도에 지나치게 집착해 일정에 영향을 줄 수 있습니다. 우선순위를 명확히 하고 적정 수준의 완성도를 목표로 개선 중입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="fade-in">
+      <div class="section-num">
+        <span>03.</span>
+        <h2>생활신조</h2>
+      </div>
+      <div class="quote-block">
+        "기술은 사람을 위해 존재한다"
+      </div>
+      <div class="section-content">
+        <p>
+          개발자로서 항상 사용자의 관점에서 생각하려 노력합니다. 아무리 기술적으로 뛰어난 코드라도 실제 사용자에게 도움이 되지 않는다면 의미가 없다고 생각합니다. 사용자가 더 편리하고 효율적으로 업무를 처리할 수 있도록 돕는 것이 개발자의 사명이라고 믿습니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience" class="fade-in">
+      <div class="section-num">
+        <span>04.</span>
+        <h2>학창시절 경험 및 특이사항</h2>
+      </div>
+      <ul class="item-list">
+        <li>
+          <span class="item-title">해커톤 우수상 — 지역 상권 활성화 앱</span>
+          <p class="item-desc">대학교 3학년 교내 해커톤에서 팀장으로 5명과 48시간 동안 React Native로 모바일 앱을 완성했습니다. 백엔드 API 설계부터 프론트엔드 구현까지 풀스택 경험을 쌓았고, 팀원 역량 파악과 업무 분배 리더십을 발휘했습니다.</p>
+        </li>
+        <li>
+          <span class="item-title">학회 멘토링</span>
+          <p class="item-desc">4년간 컴퓨터공학과 학회에서 후배들에게 프로그래밍을 가르치는 멘토링을 진행했습니다. 복잡한 개념을 쉽게 설명하는 능력을 기를 수 있었고, 코드 리뷰와 기술 공유에 도움이 되고 있습니다.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="vision" class="fade-in">
+      <div class="section-num">
+        <span>05.</span>
+        <h2>입사 후 포부</h2>
+      </div>
+      <div class="section-content">
+        <p>
+          입사 후에는 귀사의 개발 문화와 코딩 컨벤션에 빠르게 적응하여 팀의 일원으로서 역할을 다하겠습니다.
+        </p>
+        <ul class="item-list" style="margin-top: 24px;">
+          <li>
+            <span class="item-title">단기</span>
+            <p class="item-desc">맡은 업무를 성실히 수행하며 비즈니스 도메인 이해도를 높이고, 팀원들과의 협업을 통해 개발 실력을 향상시키겠습니다.</p>
+          </li>
+          <li>
+            <span class="item-title">중장기</span>
+            <p class="item-desc">기술 리더로 성장해 주니어 개발자 멘토링과 기술 도입·프로세스 개선에 기여하고, 클라우드와 마이크로서비스 아키텍처 전문성을 쌓아 확장성과 안정성 향상에 기여하겠습니다.</p>
+          </li>
+          <li>
+            <span class="item-title">궁극적 목표</span>
+            <p class="item-desc">귀사와 함께 성장해 IT 업계에서 인정받는 개발자가 되고, 사용자에게 진정한 가치를 제공하는 혁신적 서비스 개발에 핵심 역할을 담당하고 싶습니다.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>감사합니다. 김민수 드림</p>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      var sidebarLinks = document.querySelectorAll('.sidebar nav a');
+      var sections = document.querySelectorAll('section[id]');
+
+      function setActive() {
+        var scrollY = window.scrollY;
+        sections.forEach(function(section) {
+          var top = section.offsetTop - 120;
+          var height = section.offsetHeight;
+          var id = section.getAttribute('id');
+          if (scrollY >= top && scrollY < top + height) {
+            sidebarLinks.forEach(function(link) {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+            });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', setActive);
+      setActive();
+
+      sidebarLinks.forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      var fadeEls = document.querySelectorAll('.fade-in');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      fadeEls.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
